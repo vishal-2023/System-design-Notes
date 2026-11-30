@@ -1,0 +1,22 @@
+How the Internet Works
+Understand the complete journey of an API request.
+
+Learn:
+- Client-server architecture
+- DNS (Domain Name System)
+- IP addresses
+- Domain names
+- HTTP and HTTPS
+- TCP and UDP
+- HTTP request and response lifecycle
+- HTTP methods
+- HTTP status codes
+- HTTP headers
+- TLS/SSL handshake
+- Cookies and sessions
+- REST API architecture
+- WebSockets
+- CORS
+- CDN
+- Reverse proxy
+- Forward proxy
