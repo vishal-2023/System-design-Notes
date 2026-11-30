@@ -1,46 +1,319 @@
 What is system design?
 
+--> System Design is the process of planning how different components of a software application 
+    will work together to build a reliable, scalable, secure, and maintainable system.
+    in simple System Design means deciding how we will build an application before actually writing its code.
 
+    It helps us answer questions like:
+    - How will users interact with our application?
+    - How will the frontend communicate with the backend?
+    - Where will we store data?
+    - How will we handle 1 million users?
+    - What happens if our server crashes?
+    - How will we handle thousands of API requests simultaneously?
+    - How will we make the application fast and reliable?
+
+    System Design is broadly divided into two categories.
+
+    A- Low-Level Design (LLD)
+    LLD focuses on how we implement individual components internally.
+
+    For example:
+    - Classes and objects
+    - Interfaces
+    - Design patterns
+    - SOLID principles
+    - Code structure
+    - Relationships between classes
+
+    Example: Designing a parking lot using classes such as:
+    - ParkingLot
+    - ParkingFloor
+    - ParkingSlot
+    - Vehicle
+    - Ticket
+    - Payment
+
+    B- High-Level Design (HLD)
+    HLD focuses on the overall architecture of an application.
+
+    For example:
+    - Microservices architecture
+    - Monolithic architecture
+    - Load balancing
+    - Database selection
+    - Caching
+    - Message queues
+    - API Gateway
+    - Scalability
+    - Fault tolerance
+
+==================================================================================================================
 
 
 Why do we need system design?
+
+    We need System Design because writing code that works is not enough; we need to build applications
+    that continue working efficiently when users, data, and traffic increase.
 
 
 
 What is software architecture?
 
+Software Architecture is the overall structure or blueprint of a software application that defines how different components are organized, how they communicate, and how they work together.
+
+In simple words:
+
+Software Architecture means deciding how to organize and structure your application before or while building it.
+
+
+=====================================================================================================================
+
 
 
 What is scalability?
 
+    Scalability means the ability of an application to handle increasing traffic and users.
+
+    For example:
+    - Initially: 100 users.
+    - After 6 months: 10,000 users.
+    - After 1 year: 1 million users.
+
+    We need to make sure our application can handle this growth.
+
+    Two approaches:
+    - Vertical scaling: Increase the capacity of an existing server (CPU, RAM).
+    - Horizontal scaling: Add more servers to distribute the workload.
+
+
+================================================================================================================
 
 
 What is reliability?
 
+Reliability means the system performs correctly and consistently.
+For example, imagine a user makes a payment.
+
+What if:
+- Payment succeeds.
+- The server crashes before saving the order.
+- The user retries the payment.
+We need to prevent duplicate payments and inconsistent order records.
+
+We can use:
+- Idempotency keys.
+- Database transactions.
+- Retry mechanisms.
+- Proper error handling.
+
+
+=========================================================================================================
 
 
 What is availability?
 
+Availability means that users can access our application when they need it.
+Imagine your application has one backend server and that server crashes.
+We can solve this by running multiple backend servers.
+
+
+===========================================================================================================
 
 
 What is maintainability?
 
+Imagine you build an entire application inside one huge Node.js file.
 
+As your application grows, changing one feature may break another feature.
+
+System Design helps us organize applications into manageable components and services.
+
+For example:
+- User Service
+- Payment Service
+- Order Service
+- Notification Service
+
+
+
+========================================================================================================================
 
 What is performance?
+
+Performance means how quickly our application responds to user requests.
+
+For example:
+
+Suppose fetching user profile data takes 3 seconds.
+
+We can improve performance using:
+- Redis caching.
+- Database indexing.
+- CDN.
+- Optimized database queries.
+- Load balancing.
 
 
 
 Functional requirements vs non-functional requirements.
+Functional requirements define what a system should do, such as user registration, login, product search, 
+order placement and payment processing.
 
+Non-functional requirements define how well the system should perform these functionalities, such as 
+scalability, availability, performance, security and reliability.
+
+Before designing a system, we identify both requirements because they help us choose the appropriate 
+architecture, databases, caching strategies and infrastructure.
+
+Functional Requirements define WHAT a software application should do.
+
+In simple words, they describe the features and functionalities that users expect from an application.
+
+Suppose you are building an e-commerce application like Amazon.
+
+What features should it provide?
+- User should be able to register and log in.
+- User should be able to search for products.
+- User should be able to add products to the cart.
+- User should be able to place orders.
+- User should be able to make payments.
+- User should be able to track orders.
+- Admin should be able to manage products.
+These are Functional Requirements because they describe what the system must do.
+
+
+Non-Functional Requirements define HOW WELL the application should work.
+
+They describe the quality attributes, constraints and performance expectations of the application.
+
+Let's continue with our e-commerce example.
+
+Imagine your application supports adding products to the cart, but:
+- It takes 10 seconds to add a product.
+- It crashes when 10,000 users access it.
+- User passwords are stored in plain text.
+- It becomes unavailable whenever one server crashes.
+The application has functional features, but its quality is poor.
+
+We need Non-Functional Requirements to address these concerns.
+
+Examples:
+Requirement	Meaning
+Performance	API should respond within 200 ms under defined conditions
+Scalability	Application should support 1 million users
+Availability	Application should be available 99.9% of the time
+Security	Passwords must be securely hashed
+Reliability	Orders should not be lost
+Maintainability	Code should be easy to modify
+Fault tolerance	Application should continue working despite certain failures
 
 
 Monolithic architecture vs microservices architecture.
 
+1. Monolithic Architecture
+In monolithic architecture, the entire application is developed and deployed as one application.
 
+For example, one Node.js backend contains:
+- User module
+- Product module
+- Order module
+- Payment module
 
-Vertical scaling vs horizontal scaling.
+Advantages:
+- Easy to develop initially.
+- Simple deployment.
+- Easy communication between modules.
+Disadvantages:
+- As the application grows, maintenance becomes harder.
+- A problem in one part can affect the entire application.
+- Scaling individual modules independently is difficult.
 
+Microservices Architecture
+In microservices architecture, an application is divided into multiple independent services.
+
+You might have:
+- User Service
+- Product Service
+- Order Service
+- Payment Service
+- Notification Service
+Each service can be developed, deployed and scaled independently.
+
+Advantages:
+- Independent deployment.
+- Independent scaling.
+- Better separation of responsibilities.
+- Different technologies can be used for different services.
+Disadvantages:
+- More infrastructure complexity.
+- Network communication failures.
+- Distributed data management is harder.
+- Monitoring and debugging become more challenging.
 
 
 Stateful vs stateless applications.
+A stateful application maintains client session information on the server between requests. For example, Express session authentication, where the server stores 
+session information in memory or Redis.
+
+A stateless application doesn't maintain client session state between requests. Every request
+ contains the required authentication information, such as a JWT token, which the server independently verifies.
+
+Stateless applications are generally easier to scale horizontally because requests can be processed 
+by any available backend server without requiring the same server to remember the previous request.
+
+
+A stateful application is an application that remembers information about a user's previous interactions and 
+maintains that state between requests.
+
+In simple words, the server remembers the user's session or context.
+Real-world example
+Imagine you log in to an application.
+1. You enter your username and password.
+2. The server verifies your credentials.
+3. The server creates a session and stores information about you.
+4. On your next request, the server identifies you using that session.
+
+The server maintains information about the user's previous interaction.
+
+What is a Stateless Application?
+A stateless application is an application where the server does not maintain client session state between requests.
+
+Every request contains the information needed to authenticate and process that request.
+
+In simple words:
+
+The server doesn't need to remember the previous request to process the current request.
+
+Real-world example
+Imagine you log in to an application using JWT authentication.
+1. User enters email and password.
+2. Backend verifies credentials.
+3. Backend generates a JWT token.
+4. Frontend stores the token securely.
+5. On every subsequent request, frontend sends the token.
+6. Backend verifies the token and processes the request.
+
+
+Important interview question: Is Redis stateful or stateless?
+Redis is a stateful data store because it stores data in memory and maintains that data between requests.
+
+For example:
+- User sessions.
+- Shopping cart data.
+- OTP information.
+- Cached data.
+- Rate-limiting counters.
+Even if your Node.js backend is stateless, it can use Redis to store shared application state.
+
+
+
+
+
+==============================================================================================
+When a user requests /api/users:
+1. Route receives the request.
+2. Controller handles the HTTP request.
+3. Service executes business logic.
+4. Repository communicates with the database.
+5. Response returns to the user.
