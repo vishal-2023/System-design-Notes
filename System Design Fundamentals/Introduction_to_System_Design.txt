@@ -1,0 +1,46 @@
+What is system design?
+
+
+
+
+Why do we need system design?
+
+
+
+What is software architecture?
+
+
+
+What is scalability?
+
+
+
+What is reliability?
+
+
+
+What is availability?
+
+
+
+What is maintainability?
+
+
+
+What is performance?
+
+
+
+Functional requirements vs non-functional requirements.
+
+
+
+Monolithic architecture vs microservices architecture.
+
+
+
+Vertical scaling vs horizontal scaling.
+
+
+
+Stateful vs stateless applications.
