@@ -1,0 +1,15 @@
+This is particularly important for backend system design.
+- TCP 3-way handshake
+- TCP vs UDP
+- Connection establishment and termination
+- OSI model (basic understanding)
+- HTTP/1.1 vs HTTP/2 vs HTTP/3
+- Keep-Alive connections
+- Persistent connections
+- TLS handshake
+- WebSocket handshake
+- Connection pooling
+- Network latency
+- Bandwidth
+- Throughput
+- Timeout and retries
